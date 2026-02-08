@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine?</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Varela+Round&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f7dae3;
+            /* Default body font is Varela Round (the older one) */
+            font-family: 'Varela Round', sans-serif;
+            overflow: hidden;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 90%;
+            max-width: 600px;
+            min-height: 300px;
+            height: auto;      
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mascot {
+            width: 150px;
+            height: 150px;
+            margin-bottom: 5px;
+        }
+
+        /* ONLY the question uses the romantic Great Vibes font */
+        h1 {
+            color: #444; 
+            font-family: 'Great Vibes', cursive;
+            font-size: 60px; 
+            font-weight: normal; 
+            margin-bottom: 20px;
+            line-height: 1.2;
+            width: 100%;
+            z-index: 5;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            width: 100%;
+            margin-bottom: 15px;
+            position: static; 
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Varela Round', sans-serif;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .yes-btn {
+            background-color: #e94d58;
+            color: white;
+            z-index: 10;
+            box-shadow: 0 4px 15px rgba(233, 77, 88, 0.3);
+        }
+
+        .yes-btn.grown {
+            font-size: 28px;
+            padding: 20px 50px;
+            background-color: #ff2e3e;
+            animation: shadow-pulse 1s infinite;
+        }
+
+        .no-btn {
+            background-color: #f1f1f1;
+            color: #333;
+            min-width: 70px;
+            z-index: 100;
+            position: static;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .footer-note {
+            color: #888;
+            font-family: 'Varela Round', sans-serif;
+            font-size: 14px;
+            margin-top: 10px;
+            width: 100%;
+            z-index: 1;
+        }
+
+        .hidden { display: none !important; }
+
+        .meme-img {
+            width: 100%;
+            max-height: 250px;
+            object-fit: contain;
+            border-radius: 12px;
+            margin-top: 10px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        /* REVERTED: YAY text now explicitly uses Varela Round */
+        .yay-text {
+            font-family: 'Varela Round', sans-serif !important;
+            font-size: 48px; /* Adjusted size as Varela is bolder/wider */
+            color: #e94d58;
+            font-weight: bold;
+            margin-bottom: 0px;
+            margin-top: 0px;
+            text-shadow: none;
+        }
+
+        @keyframes shadow-pulse {
+            0% { box-shadow: 0 0 0 0 rgba(233, 77, 88, 0.7); }
+            70% { box-shadow: 0 0 0 20px rgba(233, 77, 88, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(233, 77, 88, 0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div id="question-screen" style="width:100%; display:flex; flex-direction:column; align-items:center;">
+            
+            <svg class="mascot" viewBox="0 0 200 200">
+                <circle cx="100" cy="110" r="70" fill="#FFD6E0" />
+                <path d="M40 70 Q 25 30 80 50" fill="#FFD6E0" />
+                <path d="M160 70 Q 175 30 120 50" fill="#FFD6E0" />
+                <path d="M48 68 Q 40 45 75 55" fill="#FFB3C6" />
+                <path d="M152 68 Q 160 45 125 55" fill="#FFB3C6" />
+                <circle cx="75" cy="100" r="10" fill="#333" />
+                <circle cx="125" cy="100" r="10" fill="#333" />
+                <circle cx="79" cy="96" r="3" fill="#fff" />
+                <circle cx="129" cy="96" r="3" fill="#fff" />
+                <ellipse cx="60" cy="120" rx="8" ry="4" fill="#FF9AA2" opacity="0.6" />
+                <ellipse cx="140" cy="120" rx="8" ry="4" fill="#FF9AA2" opacity="0.6" />
+                <ellipse cx="100" cy="120" rx="6" ry="4" fill="#FF6F91" />
+                <path d="M90 132 Q100 140 110 132" stroke="#333" stroke-width="2" fill="none" />
+                <path d="M145 40 C145 25 160 25 165 40 C170 25 185 25 185 40 C185 60 165 75 165 75 C165 75 145 60 145 40" fill="#FF4D6D" />
+                <circle cx="45" cy="55" r="2" fill="#fff" />
+                <circle cx="155" cy="50" r="2" fill="#fff" />
+            </svg>
+
+            <h1>Princy, Will you be my Valentine?</h1>
+
+            <div class="btn-container">
+                <button class="yes-btn" id="yesBtn">Yes</button>
+                <button class="no-btn" id="noBtn">No</button>
+            </div>
+
+            <p class="footer-note">"No" seems a bit shy 😈</p>
+        </div>
+
+        <div id="success-screen" class="hidden" style="width:100%; display:flex; flex-direction:column; align-items:center;">
+            <h1>Princy, Will you be my Valentine?</h1>
+            
+            <h1 class="yay-text">YAY! 🎉</h1>
+            <img src="https://media.tenor.com/J6HlemU5TF0AAAAm/amor-amour.webp" alt="Celebration" class="meme-img">
+        </div>
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const card = document.querySelector('.card');
+        const questionScreen = document.getElementById('question-screen');
+        const successScreen = document.getElementById('success-screen');
+
+        let hasGrown = false; 
+
+        function moveNoButton() {
+            const cardWidth = card.clientWidth;
+            const cardHeight = card.clientHeight;
+            const btnWidth = noBtn.offsetWidth;
+            const btnHeight = noBtn.offsetHeight;
+            const paddingBuffer = 20;
+
+            const maxWidth = cardWidth - btnWidth - paddingBuffer;
+            const maxHeight = cardHeight - btnHeight - paddingBuffer;
+
+            const randomX = Math.floor(Math.random() * (maxWidth - paddingBuffer)) + paddingBuffer;
+            const randomY = Math.floor(Math.random() * (maxHeight - paddingBuffer)) + paddingBuffer;
+
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+
+            if (!hasGrown) {
+                yesBtn.classList.add('grown');
+                hasGrown = true;
+            }
+        }
+
+        noBtn.addEventListener('mouseover', moveNoButton);
+        noBtn.addEventListener('touchstart', (e) => { 
+            e.preventDefault(); 
+            moveNoButton(); 
+        });
+        noBtn.addEventListener('click', moveNoButton); 
+
+        yesBtn.addEventListener('click', () => {
+            questionScreen.classList.add('hidden');
+            successScreen.classList.remove('hidden');
+            triggerConfetti();
+        });
+
+        function triggerConfetti() {
+            const duration = 3000;
+            const end = Date.now() + duration;
+            (function frame() {
+                confetti({ particleCount: 5, angle: 60, spread: 55, origin: { x: 0 } });
+                confetti({ particleCount: 5, angle: 120, spread: 55, origin: { x: 1 } });
+                if (Date.now() < end) requestAnimationFrame(frame);
+            }());
+        }
+    </script>
+</body>
+</html>
